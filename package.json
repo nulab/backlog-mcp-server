@@ -45,12 +45,12 @@
     "build"
   ],
   "dependencies": {
-    "@hono/node-server": "^2.1.9",
+    "@hono/node-server": "^2.1.11",
     "@modelcontextprotocol/hono": "^2.0.2",
     "@modelcontextprotocol/server": "^2.4.0",
     "backlog-js": "^1.1.0",
     "env-var": "^7.5.0",
-    "hono": "^4.13.19",
+    "hono": "^4.13.23",
     "js-yaml": "^5.5.0",
     "pino": "^10.4.0",
     "yargs": "^18.2.0",
@@ -58,7 +58,7 @@
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/yargs": "^17.0.35",
     "@vitest/coverage-v8": "catalog:",
     "pino-pretty": "^13.2.0",
