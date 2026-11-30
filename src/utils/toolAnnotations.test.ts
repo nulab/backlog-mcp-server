@@ -37,6 +37,8 @@ const WRITE_TOOLS: Record<
   add_version_milestone: { destructiveHint: false, idempotentHint: false },
   add_watching: { destructiveHint: false, idempotentHint: false },
   add_wiki: { destructiveHint: false, idempotentHint: false },
+  update_document: { destructiveHint: true, idempotentHint: true },
+  update_document_content: { destructiveHint: true, idempotentHint: true },
   update_issue: { destructiveHint: true, idempotentHint: true },
   update_issue_comment: { destructiveHint: true, idempotentHint: true },
   update_project: { destructiveHint: true, idempotentHint: true },
