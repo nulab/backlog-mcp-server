@@ -359,10 +359,14 @@ Tools for managing user notifications.
 
 Tools for managing documents and document trees in Backlog projects.
 
-- `get_document_tree`: Returns the hierarchical tree of documents for a project, including folders and ne
+- `get_document_tree`: Returns the hierarchical document tree for a project.
 - `get_documents`: Returns a flat list of documents in a project or folder.
 - `get_document_comments`: Returns the comments on a document, including their replies.
-- `get_document`: Returns detailed information about a specific document, including metadata, content, an
+- `get_document`: Returns document metadata and paginated body text.
+- `update_document`: Updates a document title or emoji.
+- `update_document_content`: Replaces the full document body with Pandoc Markdown.
+
+The update tools require the document update API to be enabled for the Backlog space.
 
 ## Usage Examples
 

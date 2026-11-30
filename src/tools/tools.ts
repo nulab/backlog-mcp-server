@@ -65,6 +65,10 @@ import { addVersionMilestoneTool } from './addVersionMilestone.js';
 import { updateVersionMilestoneTool } from './updateVersionMilestone.js';
 import { deleteVersionTool } from './deleteVersion.js';
 import { addDocumentTool } from './addDocument.js';
+import {
+  updateDocumentTool,
+  updateDocumentContentTool,
+} from './updateDocument.js';
 
 export const allTools = (
   backlog: Client,
@@ -174,6 +178,8 @@ export const allTools = (
           getDocumentTool(backlog, helper),
           getDocumentCommentsTool(backlog, helper),
           addDocumentTool(backlog, helper),
+          updateDocumentTool(backlog, helper),
+          updateDocumentContentTool(backlog, helper),
         ],
       },
       {
