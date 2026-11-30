@@ -5,21 +5,20 @@ import type { DescriptionHelper } from '../createDescriptionHelper.js';
 import { outputFields } from '../types/outputFields.js';
 import { buildToolSchema, ToolDefinition } from '../types/tool.js';
 
-type DocumentSummary = Omit<Entity.Document.UpdatedDocument, 'json' | 'plain'>;
-type ContentUpdateSummary = Omit<
-  Entity.Document.UpdateDocumentContentResponse,
-  'json' | 'plain'
+type DocumentSummary = Pick<
+  Entity.Document.UpdatedDocument,
+  'id' | 'projectId' | 'title' | 'emoji' | 'updated'
 >;
+type ContentUpdateSummary = DocumentSummary & {
+  code?: string;
+  markdownIsFallback?: boolean;
+};
 
 const documentFields = outputFields<DocumentSummary>()([
   'id',
   'projectId',
   'title',
-  'statusId',
   'emoji',
-  'createdUserId',
-  'created',
-  'updatedUserId',
   'updated',
 ]);
 
@@ -80,7 +79,7 @@ export const updateDocumentTool = (
     if (title === undefined && emoji === undefined) {
       throw new Error('Specify title or emoji.');
     }
-    return withoutBody(
+    return summarizeDocument(
       await updateDocument(backlog, documentId, { title, emoji })
     );
   },
@@ -93,7 +92,7 @@ export const updateDocumentContentTool = (
   name: 'update_document_content',
   description: t(
     'TOOL_UPDATE_DOCUMENT_CONTENT_DESCRIPTION',
-    'Replaces the entire document body with Pandoc Markdown. Read the whole current body with get_document before making a partial edit, then send the full edited body. On HTTP 409, read the latest body and reapply the edit before retrying. When present, code explains why the body was left unchanged. NO_CHANGE means the body was already current. If markdownIsFallback is true, stop editing and ask the user to check the document in Backlog.'
+    'Replaces the entire document body with Pandoc Markdown. Read the whole current body with get_document before making a partial edit, then send the full edited body. The result is a summary. Read the document again before editing further because Backlog normalizes Markdown. On HTTP 409, read the latest body and reapply the edit before retrying. When present, code explains why the body was left unchanged. NO_CHANGE means the body was already current. If markdownIsFallback is true, the stored Markdown may be stale. Stop editing and ask the user to check the document in Backlog.'
   ),
   schema: z.object(contentSchema(t)),
   returnsList: false,
@@ -103,12 +102,24 @@ export const updateDocumentContentTool = (
     'markdownIsFallback',
   ]),
   importantFields: ['id', 'title', 'code', 'markdownIsFallback'],
-  handler: async ({ documentId, content }) =>
-    withoutBody(await updateDocumentContent(backlog, documentId, content)),
+  handler: async ({ documentId, content }) => {
+    const document = await updateDocumentContent(backlog, documentId, content);
+    const { code, markdownIsFallback } = document;
+    return {
+      ...summarizeDocument(document),
+      ...(code != null && { code }),
+      ...(markdownIsFallback !== undefined && { markdownIsFallback }),
+    };
+  },
 });
 
-function withoutBody<T extends Entity.Document.UpdatedDocument>(document: T) {
-  // eslint-disable-next-line no-unused-vars
-  const { json, plain, ...summary } = document;
-  return summary;
+// Backlog can return the entire body as both Markdown and editor JSON, even for a title change.
+function summarizeDocument({
+  id,
+  projectId,
+  title,
+  emoji,
+  updated,
+}: DocumentSummary): DocumentSummary {
+  return { id, projectId, title, emoji, updated };
 }

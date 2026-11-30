@@ -6,8 +6,24 @@ import {
   updateDocumentTool,
 } from './updateDocument.js';
 
-const summary = { id: 'document-id', title: 'Notes' };
-const body = { plain: 'Existing body', json: { type: 'doc' } };
+const summary = {
+  id: 'document-id',
+  projectId: 10,
+  title: 'Notes',
+  emoji: null,
+  updated: '2026-10-23T00:00:00Z',
+};
+const longBody = 'A document paragraph.\n\n'.repeat(10_000);
+const fullDocument = {
+  ...summary,
+  plain: longBody,
+  json: { type: 'doc', content: [{ type: 'text', text: longBody }] },
+  statusId: 1,
+  created: '2026-10-01T00:00:00Z',
+  createdUserId: 1,
+  updatedUserId: 2,
+  tags: [{ id: 3, name: 'notes' }],
+};
 const helper = createDescriptionHelper();
 
 function mockClient(response: object) {
@@ -19,17 +35,14 @@ function mockClient(response: object) {
 }
 
 describe('document update tools', () => {
-  it('clears an explicitly empty metadata field and returns a summary', async () => {
-    const { client, fetch } = mockClient({ ...summary, ...body, emoji: null });
+  it('clears an emoji with one PATCH and returns only the document summary', async () => {
+    const { client, fetch } = mockClient(fullDocument);
     const tool = updateDocumentTool(client, helper);
 
     await expect(
       tool.handler(tool.schema.parse({ documentId: summary.id, emoji: '' }))
-    ).resolves.toEqual({
-      ...summary,
-      emoji: null,
-    });
-    expect(fetch).toHaveBeenCalledWith(
+    ).resolves.toStrictEqual(summary);
+    expect(fetch).toHaveBeenCalledExactlyOnceWith(
       'https://example.backlog.com/api/v2/documents/document-id',
       expect.objectContaining({
         method: 'PATCH',
@@ -47,23 +60,40 @@ describe('document update tools', () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it('preserves the content outcome without returning the large body', async () => {
-    const outcome = { code: 'NO_CHANGE', markdownIsFallback: true };
-    const { client, fetch } = mockClient({ ...summary, ...body, ...outcome });
-    const tool = updateDocumentContentTool(client, helper);
+  it.each([
+    { flags: {}, expected: {} },
+    {
+      flags: { code: null, markdownIsFallback: false },
+      expected: { markdownIsFallback: false },
+    },
+    {
+      flags: { code: 'NO_CHANGE', markdownIsFallback: true },
+      expected: { code: 'NO_CHANGE', markdownIsFallback: true },
+    },
+  ])(
+    'returns only the summary and supplied outcome from a single content PATCH ($flags)',
+    async ({ flags, expected }) => {
+      const { client, fetch } = mockClient({ ...fullDocument, ...flags });
+      const tool = updateDocumentContentTool(client, helper);
 
+      await expect(
+        tool.handler(tool.schema.parse({ documentId: summary.id, content: '' }))
+      ).resolves.toStrictEqual({ ...summary, ...expected });
+      expect(fetch).toHaveBeenCalledExactlyOnceWith(
+        'https://example.backlog.com/api/v2/documents/document-id/content',
+        expect.objectContaining({
+          method: 'PATCH',
+          body: 'content=',
+        })
+      );
+    }
+  );
+
+  it('requires the replacement body in the content schema', () => {
+    const { client } = mockClient(fullDocument);
+    const tool = updateDocumentContentTool(client, helper);
     expect(tool.schema.safeParse({ documentId: summary.id }).success).toBe(
       false
-    );
-    await expect(
-      tool.handler(tool.schema.parse({ documentId: summary.id, content: '' }))
-    ).resolves.toEqual({ ...summary, ...outcome });
-    expect(fetch).toHaveBeenCalledWith(
-      'https://example.backlog.com/api/v2/documents/document-id/content',
-      expect.objectContaining({
-        method: 'PATCH',
-        body: 'content=',
-      })
     );
   });
 });
