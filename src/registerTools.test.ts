@@ -195,6 +195,48 @@ describe('registerTools', () => {
     );
   });
 
+  it.each([
+    { toolset: 'issue', optIn: false, registered: false },
+    { toolset: 'wiki', optIn: true, registered: false },
+    { toolset: 'issue', optIn: true, registered: true },
+    { toolset: 'all', optIn: true, registered: true },
+  ])(
+    'only registers the experimental read tool when opted in ($toolset, $optIn)',
+    ({ toolset, optIn, registered }) => {
+      const mockServer = wrapServerWithToolRegistry({
+        registerTool: vi.fn(),
+      } as unknown as McpServer);
+      registerTools(
+        mockServer,
+        buildToolsetGroup(
+          mockBacklog,
+          mockHelper,
+          [toolset],
+          optIn ? { resolveDomain: () => 'example.backlog.com' } : undefined
+        ),
+        {
+          useFields: true,
+          maxTokens: 1000,
+          prefix: 'backlog.',
+          useOrganization: false,
+        }
+      );
+
+      const call = (mockServer.registerTool as Mock).mock.calls.find(
+        ([name]) => name === 'backlog.get_issue_context'
+      );
+      if (registered) {
+        expect(call?.[1].annotations).toEqual({
+          readOnlyHint: true,
+          destructiveHint: false,
+          openWorldHint: false,
+        });
+      } else {
+        expect(call).toBeUndefined();
+      }
+    }
+  );
+
   it('advertises organization on dynamic MCP content tools in multi-org mode', () => {
     const mockServer = wrapServerWithToolRegistry({
       registerTool: vi.fn(),

@@ -24,6 +24,20 @@ export type BacklogClientRegistry = {
   isMultiOrganization: boolean;
 };
 
+export function resolveBacklogDomain(registry: BacklogClientRegistry): string {
+  const organization =
+    getCurrentOrganization() ?? registry.getDefaultOrganization();
+  const domain = registry
+    .listOrganizations()
+    .find(({ name }) => name === organization)?.domain;
+  if (!domain) {
+    throw new Error(
+      'Unknown organization. Use list_organizations to inspect available organizations.'
+    );
+  }
+  return domain;
+}
+
 type Environment = Record<string, string | undefined>;
 
 type RegistryInput = {
