@@ -268,10 +268,6 @@ Using selective toolsets can be helpful if the toolset list is too large for you
 
 > 🧩 Tip: `project` toolset is highly recommended, as many other tools rely on project data as an entry point.
 
-### Issue context tool
-
-The `get_issue_context` tool is part of the `issue` toolset (enabled by default). It returns the issue, up to five recent comments (including changes recorded without a comment body) and up to ten related issues. It uses the existing read APIs and does not report or collect model token usage.
-
 ## Available Tools
 
 ### Toolset: `space`
