@@ -62,7 +62,8 @@ describe('createBacklogMcpServer', () => {
     expect(buildToolsetGroup).toHaveBeenCalledWith(
       mockBacklog,
       mockDescriptionHelper,
-      ['all']
+      ['all'],
+      undefined
     );
   });
 
