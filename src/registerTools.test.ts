@@ -1,5 +1,6 @@
 import { registerTools } from './registerTools';
 import { McpServer } from '@modelcontextprotocol/server';
+import type { BacklogClientRegistry } from './utils/backlogClientRegistry.js';
 import type { Client } from 'backlog-js';
 import { DescriptionHelper } from './createDescriptionHelper';
 import { describe, it, expect, vi, type Mock } from 'vite-plus/test';
@@ -25,6 +26,7 @@ vi.mock('./handlers/builders/composeNativeContentToolHandler', () => ({
 
 describe('registerTools', () => {
   const mockBacklog = {} as Client;
+  const mockRegistry = {} as BacklogClientRegistry;
   const mockHelper = {
     t: vi.fn(),
   } as unknown as DescriptionHelper;
@@ -46,7 +48,12 @@ describe('registerTools', () => {
     const mockServer = wrapServerWithToolRegistry({
       registerTool: vi.fn(),
     } as unknown as McpServer);
-    const toolsetGroup = buildToolsetGroup(mockBacklog, mockHelper, ['space']);
+    const toolsetGroup = buildToolsetGroup(
+      mockBacklog,
+      mockHelper,
+      ['space'],
+      mockRegistry
+    );
 
     registerTools(mockServer, toolsetGroup, {
       useFields: false,
@@ -69,7 +76,12 @@ describe('registerTools', () => {
     const mockServer = wrapServerWithToolRegistry({
       registerTool: vi.fn(),
     } as unknown as McpServer);
-    const toolsetGroup = buildToolsetGroup(mockBacklog, mockHelper, ['space']);
+    const toolsetGroup = buildToolsetGroup(
+      mockBacklog,
+      mockHelper,
+      ['space'],
+      mockRegistry
+    );
     registerTools(mockServer, toolsetGroup, {
       useFields: false,
       prefix: 'backlog.',
@@ -89,7 +101,12 @@ describe('registerTools', () => {
     const mockServer = wrapServerWithToolRegistry({
       registerTool: vi.fn(),
     } as unknown as McpServer);
-    const toolsetGroup = buildToolsetGroup(mockBacklog, mockHelper, ['issue']);
+    const toolsetGroup = buildToolsetGroup(
+      mockBacklog,
+      mockHelper,
+      ['issue'],
+      mockRegistry
+    );
 
     registerTools(mockServer, toolsetGroup, {
       useFields: false,
@@ -114,7 +131,12 @@ describe('registerTools', () => {
     const mockServer = wrapServerWithToolRegistry({
       registerTool: vi.fn(),
     } as unknown as McpServer);
-    const toolsetGroup = buildToolsetGroup(mockBacklog, mockHelper, ['all']);
+    const toolsetGroup = buildToolsetGroup(
+      mockBacklog,
+      mockHelper,
+      ['all'],
+      mockRegistry
+    );
     registerTools(mockServer, toolsetGroup, {
       useFields: false,
       maxTokens: 1000,
@@ -134,7 +156,12 @@ describe('registerTools', () => {
     const mockServer = wrapServerWithToolRegistry({
       registerTool: vi.fn(),
     } as unknown as McpServer);
-    const toolsetGroup = buildToolsetGroup(mockBacklog, mockHelper, ['issue']);
+    const toolsetGroup = buildToolsetGroup(
+      mockBacklog,
+      mockHelper,
+      ['issue'],
+      mockRegistry
+    );
 
     registerTools(mockServer, toolsetGroup, {
       useFields: false,
@@ -161,7 +188,12 @@ describe('registerTools', () => {
     const mockServer = wrapServerWithToolRegistry({
       registerTool: vi.fn(),
     } as unknown as McpServer);
-    const toolsetGroup = buildToolsetGroup(mockBacklog, mockHelper, ['issue']);
+    const toolsetGroup = buildToolsetGroup(
+      mockBacklog,
+      mockHelper,
+      ['issue'],
+      mockRegistry
+    );
 
     registerTools(mockServer, toolsetGroup, {
       useFields: false,
@@ -196,24 +228,18 @@ describe('registerTools', () => {
   });
 
   it.each([
-    { toolset: 'issue', optIn: false, registered: false },
-    { toolset: 'wiki', optIn: true, registered: false },
-    { toolset: 'issue', optIn: true, registered: true },
-    { toolset: 'all', optIn: true, registered: true },
+    { toolset: 'wiki', registered: false },
+    { toolset: 'issue', registered: true },
+    { toolset: 'all', registered: true },
   ])(
-    'only registers the experimental read tool when opted in ($toolset, $optIn)',
-    ({ toolset, optIn, registered }) => {
+    'registers the read-only issue context tool according to the toolset ($toolset)',
+    ({ toolset, registered }) => {
       const mockServer = wrapServerWithToolRegistry({
         registerTool: vi.fn(),
       } as unknown as McpServer);
       registerTools(
         mockServer,
-        buildToolsetGroup(
-          mockBacklog,
-          mockHelper,
-          [toolset],
-          optIn ? { resolveDomain: () => 'example.backlog.com' } : undefined
-        ),
+        buildToolsetGroup(mockBacklog, mockHelper, [toolset], mockRegistry),
         {
           useFields: true,
           maxTokens: 1000,
@@ -241,7 +267,12 @@ describe('registerTools', () => {
     const mockServer = wrapServerWithToolRegistry({
       registerTool: vi.fn(),
     } as unknown as McpServer);
-    const toolsetGroup = buildToolsetGroup(mockBacklog, mockHelper, ['issue']);
+    const toolsetGroup = buildToolsetGroup(
+      mockBacklog,
+      mockHelper,
+      ['issue'],
+      mockRegistry
+    );
 
     registerTools(mockServer, toolsetGroup, {
       useFields: false,

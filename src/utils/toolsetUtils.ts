@@ -4,13 +4,16 @@ import { allTools } from '../tools/tools.js';
 import { DescriptionHelper } from '../createDescriptionHelper.js';
 import { getIssueContextTool } from '../tools/getIssueContext.js';
 
-export type IssueContextOptions = { resolveDomain: () => string };
+import {
+  resolveBacklogDomain,
+  type BacklogClientRegistry,
+} from './backlogClientRegistry.js';
 
 export const buildToolsetGroup = (
   backlog: Client,
   helper: DescriptionHelper,
   enabledToolsets: string[],
-  issueContext?: IssueContextOptions
+  clientRegistry: BacklogClientRegistry
 ): ToolsetGroup => {
   const toolsetGroup = allTools(backlog, helper);
   const knownNames = toolsetGroup.toolsets.map((ts) => ts.name);
@@ -28,10 +31,12 @@ export const buildToolsetGroup = (
     toolsets: toolsetGroup.toolsets.map((ts) => ({
       ...ts,
       tools:
-        ts.name === 'issue' && issueContext
+        ts.name === 'issue'
           ? [
               ...ts.tools,
-              getIssueContextTool(backlog, helper, issueContext.resolveDomain),
+              getIssueContextTool(backlog, helper, () =>
+                resolveBacklogDomain(clientRegistry)
+              ),
             ]
           : ts.tools,
       enabled: allEnabled || enabledToolsets.includes(ts.name),

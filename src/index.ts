@@ -13,7 +13,6 @@ import { reportUnknownOverrideKeys } from './reportUnknownOverrideKeys.js';
 import {
   createBacklogClientRegistry,
   createOAuthBacklogClientRegistry,
-  resolveBacklogDomain,
 } from './utils/backlogClientRegistry.js';
 import { logger } from './utils/logger.js';
 import { buildToolsetGroup } from './utils/toolsetUtils.js';
@@ -172,17 +171,12 @@ const mcpOption = {
   useOrganization: clientRegistry.isMultiOrganization,
 };
 
-const issueContext = {
-  resolveDomain: () => resolveBacklogDomain(clientRegistry),
-};
 // Shared by every server the factory produces so the tool tree is not rebuilt per request.
 const sharedToolsetGroup = buildToolsetGroup(
   backlog,
   descriptionHelper,
   enabledToolsets,
-  env.get('EXPERIMENTAL_ISSUE_CONTEXT').default('false').asBool()
-    ? issueContext
-    : undefined
+  clientRegistry
 );
 
 reportUnknownOverrideKeys({
@@ -215,7 +209,6 @@ if (argv.exportDescriptions) {
     clientRegistry,
     descriptionHelper,
     enabledToolsets: ['all'],
-    issueContext,
     mcpOption,
   });
   const data = descriptionHelper.dump();
