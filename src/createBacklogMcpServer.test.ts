@@ -63,7 +63,7 @@ describe('createBacklogMcpServer', () => {
       mockBacklog,
       mockDescriptionHelper,
       ['all'],
-      undefined
+      mockClientRegistry
     );
   });
 

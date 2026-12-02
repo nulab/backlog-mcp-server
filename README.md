@@ -268,9 +268,9 @@ Using selective toolsets can be helpful if the toolset list is too large for you
 
 > 🧩 Tip: `project` toolset is highly recommended, as many other tools rely on project data as an entry point.
 
-### Experimental issue context tool
+### Issue context tool
 
-Set the MCP server environment variable `EXPERIMENTAL_ISSUE_CONTEXT=true` to opt in to `get_issue_context`. It requires the `issue` toolset (enabled by default). The tool returns the issue, up to five recent comments (including changes recorded without a comment body) and up to ten related issues. It uses the existing read APIs and does not report or collect model token usage. When running in Docker, pass the variable to the container with `-e EXPERIMENTAL_ISSUE_CONTEXT`.
+The `get_issue_context` tool is part of the `issue` toolset (enabled by default). It returns the issue, up to five recent comments (including changes recorded without a comment body) and up to ten related issues. It uses the existing read APIs and does not report or collect model token usage.
 
 ## Available Tools
 

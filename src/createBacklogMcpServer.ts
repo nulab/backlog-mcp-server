@@ -6,10 +6,7 @@ import { organizationTools } from './tools/organizations.js';
 import type { MCPOptions } from './types/mcp.js';
 import type { ToolsetGroup } from './types/toolsets.js';
 import type { BacklogClientRegistry } from './utils/backlogClientRegistry.js';
-import {
-  buildToolsetGroup,
-  type IssueContextOptions,
-} from './utils/toolsetUtils.js';
+import { buildToolsetGroup } from './utils/toolsetUtils.js';
 import {
   type BacklogMCPServer,
   wrapServerWithToolRegistry,
@@ -25,7 +22,6 @@ export type CreateBacklogMcpServerConfig = {
   mcpOption: MCPOptions;
   /** Shared by servers from one factory so the tool tree is built once, not per request. Never mutated. */
   toolsetGroup?: ToolsetGroup;
-  issueContext?: IssueContextOptions;
 };
 
 // The tool list is fixed for the process lifetime: it only depends on CLI flags
@@ -48,7 +44,6 @@ export function createBacklogMcpServer({
   enabledToolsets,
   mcpOption,
   toolsetGroup: sharedToolsetGroup,
-  issueContext,
 }: CreateBacklogMcpServerConfig): BacklogMCPServer {
   const server = wrapServerWithToolRegistry(
     new McpServer(
@@ -70,7 +65,7 @@ export function createBacklogMcpServer({
       backlog,
       descriptionHelper,
       enabledToolsets,
-      issueContext
+      clientRegistry
     );
   registerTools(server, toolsetGroup, mcpOption);
 

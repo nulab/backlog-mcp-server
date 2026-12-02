@@ -3,7 +3,6 @@ import { createBacklogMcpServer } from './createBacklogMcpServer.js';
 import { createDescriptionHelper } from './createDescriptionHelper.js';
 import type { MCPOptions } from './types/mcp.js';
 import type { BacklogClientRegistry } from './utils/backlogClientRegistry.js';
-import { resolveBacklogDomain } from './utils/backlogClientRegistry.js';
 import { logger } from './utils/logger.js';
 
 // Override keys are an untyped public API: a renamed key silently stops applying.
@@ -34,7 +33,6 @@ export function reportUnknownOverrideKeys({
     clientRegistry,
     descriptionHelper: probe,
     enabledToolsets: ['all'],
-    issueContext: { resolveDomain: () => resolveBacklogDomain(clientRegistry) },
     mcpOption: { ...mcpOption, useOrganization: true },
   });
 
