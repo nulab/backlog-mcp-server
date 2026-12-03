@@ -170,6 +170,18 @@ describe('get_issue_context', () => {
     expect(onAuthError).toHaveBeenCalledOnce();
   });
 
+  it('propagates an unstructured HTTP 401 to the caller', async () => {
+    const unauthorized = {
+      _name: 'UnexpectedError',
+      _status: 401,
+      _url: 'https://first.backlog.com',
+    };
+    vi.mocked(getIssueComments).mockRejectedValue(unauthorized);
+    await expect(tool.handler({ issueKey: 'PROJ-123' })).rejects.toBe(
+      unauthorized
+    );
+  });
+
   it('does not fetch comments or relations if the issue lookup fails', async () => {
     vi.mocked(getIssue).mockRejectedValue(new Error('not found'));
     await expect(tool.handler({ issueKey: 'PROJ-123' })).rejects.toThrow(

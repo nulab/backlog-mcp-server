@@ -3,6 +3,7 @@
 // are tied to this package's synchronous `TokenStore` and Hono.
 
 export { allTools } from './tools/tools.js';
+export { getIssueContextTool } from './tools/getIssueContext.js';
 export { composeToolHandler } from './handlers/builders/composeToolHandler.js';
 export { composeNativeContentToolHandler } from './handlers/builders/composeNativeContentToolHandler.js';
 export { createDescriptionHelper } from './createDescriptionHelper.js';
