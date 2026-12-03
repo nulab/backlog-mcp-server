@@ -33,11 +33,11 @@ function limitSection<T, U>(
   project: (item: T) => U
 ): ContextSection<U> {
   if (result.status === 'rejected') {
-    if (
-      result.reason != null &&
-      parseBacklogAPIError(result.reason).type === 'BacklogAuthError'
-    ) {
-      throw result.reason;
+    if (result.reason != null) {
+      const error = parseBacklogAPIError(result.reason);
+      if (error.type === 'BacklogAuthError' || error.status === 401) {
+        throw result.reason;
+      }
     }
     return { unavailable: true };
   }

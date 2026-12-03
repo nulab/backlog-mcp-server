@@ -33,6 +33,7 @@ describe('library entry point', () => {
       'createBacklogClient',
       'createDescriptionHelper',
       'exchangeBacklogCode',
+      'getIssueContextTool',
       'isErrorLike',
       'isGrantGone',
       'isTokenRejected',
