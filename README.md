@@ -140,6 +140,16 @@ pnpm run dev
 }
 ```
 
+### Option 4: Claude Desktop Extension (.mcpb)
+
+Each [GitHub release](https://github.com/nulab/backlog-mcp-server/releases) includes a `backlog-mcp-server-<version>.mcpb` bundle. It contains Node.js dependencies, so no separate Node.js or Docker install is needed.
+
+1. Download the `.mcpb` file from the latest release
+2. Open it with Claude Desktop (double-click, or Settings → Extensions → Advanced settings → "Install Extension…")
+3. Enter your Backlog domain and API key when prompted. The API key is stored as a sensitive value by Claude Desktop
+
+To build the bundle locally, run `pnpm run build` and then `scripts/pack-mcpb.sh`.
+
 ### HTTP transport (Streamable HTTP)
 
 By default the server uses **stdio**. To run the [MCP Streamable HTTP](https://modelcontextprotocol.io/) transport instead (JSON-RPC over HTTP, same tools as stdio), start with `--transport http` or set `MCP_TRANSPORT=http`.

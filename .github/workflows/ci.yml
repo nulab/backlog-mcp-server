@@ -41,6 +41,43 @@ jobs:
       - name: 🛠 Build
         run: pnpm run build
 
+  mcpb:
+    runs-on: ubuntu-latest
+    name: 🧩 Desktop Extension (.mcpb) pack
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: 📦 Setup pnpm
+        uses: pnpm/action-setup@v6.1.1
+
+      - name: 🟢 Setup Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: '.tool-versions'
+          cache: 'pnpm'
+
+      - name: 📦 Install deps
+        run: pnpm install --frozen-lockfile
+
+      - name: 🛠 Build
+        run: pnpm run build
+
+      - name: 🧩 Pack
+        run: scripts/pack-mcpb.sh backlog-mcp-server-ci.mcpb
+
+      # Unpacking and running the entrypoint proves the bundled node_modules
+      # holds every production dependency.
+      - name: 🚦 Smoke test the bundle
+        env:
+          BACKLOG_DOMAIN: example.backlog.com
+          BACKLOG_API_KEY: dummy
+        run: |
+          mkdir mcpb-smoke
+          unzip -q backlog-mcp-server-ci.mcpb -d mcpb-smoke
+          node mcpb-smoke/build/index.js --export-descriptions > /dev/null
+
   docker:
     runs-on: ubuntu-latest
     name: 🐳 Docker build

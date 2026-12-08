@@ -139,6 +139,16 @@ pnpm run dev
 }
 ```
 
+### オプション4: Claude Desktop 拡張機能 (.mcpb)
+
+[GitHub Releases](https://github.com/nulab/backlog-mcp-server/releases) の各リリースに `backlog-mcp-server-<version>.mcpb` を添付しています。依存パッケージを同梱しているため、Node.js や Docker を別途インストールする必要はありません。
+
+1. 最新リリースから `.mcpb` ファイルをダウンロードする
+2. Claude Desktop で開く（ダブルクリック、または Settings → Extensions → Advanced settings →「Install Extension…」）
+3. 表示された画面で Backlog のドメインと API キーを入力する。API キーは Claude Desktop が機密情報として保存します
+
+ローカルでビルドする場合は、`pnpm run build` の後に `scripts/pack-mcpb.sh` を実行してください。
+
 ### OAuth 2.0 認証（リモートMCP）
 
 MCPサーバーをネットワーク経由で公開する場合、OAuth 2.0認証を有効にすることで、共有APIキーではなく各ユーザーが自分のBacklogアカウントで認証できます。

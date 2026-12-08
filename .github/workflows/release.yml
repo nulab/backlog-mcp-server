@@ -59,8 +59,19 @@ jobs:
         run: |
           pnpm version "${{ inputs.newversion }}" --no-git-tag-version
           new_version=$(node -p "require('./package.json').version")
+          node -e '
+            const fs = require("fs");
+            const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            manifest.version = process.argv[1];
+            fs.writeFileSync("manifest.json", JSON.stringify(manifest, null, 2) + "\n");
+          ' "${new_version}"
           echo "new_version=${new_version}" >> "$GITHUB_OUTPUT"
           echo "new_tag=v${new_version}" >> "$GITHUB_OUTPUT"
+
+      - name: Pack Desktop Extension (.mcpb)
+        env:
+          VERSION: ${{ steps.bump.outputs.new_version }}
+        run: scripts/pack-mcpb.sh "backlog-mcp-server-${VERSION}.mcpb"
 
       - name: Set up QEMU for cross-platform builds
         uses: docker/setup-qemu-action@v4.4.0
@@ -103,7 +114,7 @@ jobs:
           NEW_TAG: ${{ steps.bump.outputs.new_tag }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          git add package.json
+          git add package.json manifest.json
           if git diff --cached --quiet; then
             echo "package.json is already at ${NEW_TAG}, skipping commit."
             exit 0
@@ -140,3 +151,10 @@ jobs:
           done
           echo "Failed to create release ${NEW_TAG} after 3 attempts." >&2
           exit 1
+
+      - name: Upload Desktop Extension to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW_TAG: ${{ steps.bump.outputs.new_tag }}
+          VERSION: ${{ steps.bump.outputs.new_version }}
+        run: gh release upload "${NEW_TAG}" "backlog-mcp-server-${VERSION}.mcpb" --clobber
