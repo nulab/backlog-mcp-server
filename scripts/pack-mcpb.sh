@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# Packs build/ into a Desktop Extension (.mcpb). Run `pnpm run build` first.
+# Packs build/ into a Desktop Extension (.mcpb). Run `pnpm install` and
+# `pnpm run build` first.
 # Usage: scripts/pack-mcpb.sh [output-path]
 set -euo pipefail
-
-MCPB_VERSION="2.1.2"
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$repo_root"
@@ -39,5 +38,5 @@ node -e '
   rm -f pnpm-lock.yaml pnpm-workspace.yaml
 )
 
-pnpm dlx "@anthropic-ai/mcpb@${MCPB_VERSION}" validate "$staging/manifest.json"
-pnpm dlx "@anthropic-ai/mcpb@${MCPB_VERSION}" pack "$staging" "$output"
+pnpm exec mcpb validate "$staging/manifest.json"
+pnpm exec mcpb pack "$staging" "$output"

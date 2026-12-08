@@ -57,6 +57,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^26.6.11",
     "@types/yargs": "^17.0.35",
