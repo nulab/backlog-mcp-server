@@ -184,7 +184,10 @@ describe('verifyBacklogToken', () => {
     expect(result).toEqual(user);
     expect(globalThis.fetch).toHaveBeenCalledWith(
       'https://example.backlog.com/api/v2/users/myself',
-      { headers: { Authorization: 'Bearer valid-token' } }
+      {
+        headers: { Authorization: 'Bearer valid-token' },
+        signal: expect.any(AbortSignal),
+      }
     );
   });
 
@@ -259,5 +262,47 @@ describe('isTokenRejected', () => {
     ['an error of another type', new Error('boom')],
   ])('is false for %s', (_label, err) => {
     expect(isTokenRejected(err)).toBe(false);
+  });
+});
+
+describe('a Backlog endpoint that never answers', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+    vi.spyOn(AbortSignal, 'timeout').mockReturnValue(AbortSignal.abort());
+    vi.spyOn(globalThis, 'fetch').mockImplementation(
+      (_url, init) =>
+        new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () =>
+            reject(new DOMException('aborted', 'TimeoutError'))
+          );
+          if (init?.signal?.aborted) {
+            reject(new DOMException('aborted', 'TimeoutError'));
+          }
+        })
+    );
+  });
+
+  it('fails the code exchange instead of waiting forever', async () => {
+    await expect(
+      exchangeBacklogCode(config, 'code', 'https://mcp.example.com/cb')
+    ).rejects.toThrow('aborted');
+  });
+
+  it('fails the token refresh with a retryable error', async () => {
+    const err = await refreshBacklogToken(config, 'rt').catch(
+      (e: unknown) => e
+    );
+
+    expect(err).toBeInstanceOf(BacklogTokenError);
+    expect((err as BacklogTokenError).status).toBeUndefined();
+  });
+
+  it('fails the token verification with a retryable error', async () => {
+    const err = await verifyBacklogToken('example.backlog.com', 'at').catch(
+      (e: unknown) => e
+    );
+
+    expect(err).toBeInstanceOf(BacklogTokenError);
+    expect((err as BacklogTokenError).status).toBeUndefined();
   });
 });

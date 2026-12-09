@@ -1,6 +1,8 @@
 import type { BacklogOAuthConfig } from './backlogOAuthConfig.js';
 import type { BacklogTokenData } from './tokenStore.js';
 
+const BACKLOG_REQUEST_TIMEOUT_MS = 15_000;
+
 // `status` is absent when no response arrived (DNS, refused, timeout): the retry case.
 // `errorCode` (RFC 6749 §5.2) is the only way to tell `invalid_grant` from `invalid_client`.
 export class BacklogTokenError extends Error {
@@ -84,6 +86,7 @@ export async function exchangeBacklogCode(
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: params.toString(),
+      signal: AbortSignal.timeout(BACKLOG_REQUEST_TIMEOUT_MS),
     }
   );
 
@@ -116,6 +119,7 @@ export async function refreshBacklogToken(
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: params.toString(),
+        signal: AbortSignal.timeout(BACKLOG_REQUEST_TIMEOUT_MS),
       }
     );
   } catch (err) {
@@ -144,6 +148,7 @@ export async function verifyBacklogToken(
   try {
     response = await fetch(`https://${domain}/api/v2/users/myself`, {
       headers: { Authorization: `Bearer ${accessToken}` },
+      signal: AbortSignal.timeout(BACKLOG_REQUEST_TIMEOUT_MS),
     });
   } catch (err) {
     throw new BacklogTokenError(
