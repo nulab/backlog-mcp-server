@@ -1,6 +1,6 @@
 {
   "name": "backlog-mcp-server",
-  "version": "0.24.2",
+  "version": "0.24.3",
   "type": "module",
   "bin": {
     "backlog-mcp-server": "./build/index.js"
