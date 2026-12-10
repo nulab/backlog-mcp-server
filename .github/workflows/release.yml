@@ -59,6 +59,12 @@ jobs:
         run: |
           pnpm version "${{ inputs.newversion }}" --no-git-tag-version
           new_version=$(node -p "require('./package.json').version")
+          node -e '
+            const fs = require("fs");
+            const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            manifest.version = process.argv[1];
+            fs.writeFileSync("manifest.json", JSON.stringify(manifest, null, 2) + "\n");
+          ' "${new_version}"
           echo "new_version=${new_version}" >> "$GITHUB_OUTPUT"
           echo "new_tag=v${new_version}" >> "$GITHUB_OUTPUT"
 
@@ -103,9 +109,9 @@ jobs:
           NEW_TAG: ${{ steps.bump.outputs.new_tag }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          git add package.json
+          git add package.json manifest.json
           if git diff --cached --quiet; then
-            echo "package.json is already at ${NEW_TAG}, skipping commit."
+            echo "package.json and manifest.json are already at ${NEW_TAG}, skipping commit."
             exit 0
           fi
           git commit -m "chore(bump): ${NEW_TAG}"
@@ -140,3 +146,24 @@ jobs:
           done
           echo "Failed to create release ${NEW_TAG} after 3 attempts." >&2
           exit 1
+
+      - name: Pack MCPB bundle
+        id: mcpb
+        env:
+          NEW_VERSION: ${{ steps.bump.outputs.new_version }}
+        run: |
+          staging="${RUNNER_TEMP}/mcpb"
+          bundle="${RUNNER_TEMP}/backlog-mcp-server-${NEW_VERSION}.mcpb"
+          mkdir -p "${staging}"
+          cp -R build manifest.json icon.png package.json pnpm-lock.yaml pnpm-workspace.yaml LICENSE "${staging}/"
+          # Hoisted layout: the bundle is a zip, and pnpm's symlinked node_modules does not survive it
+          (cd "${staging}" && pnpm install --prod --frozen-lockfile --ignore-scripts --config.node-linker=hoisted)
+          npx -y @anthropic-ai/mcpb@2.1.2 pack "${staging}" "${bundle}"
+          echo "bundle=${bundle}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload MCPB bundle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW_TAG: ${{ steps.bump.outputs.new_tag }}
+          BUNDLE: ${{ steps.mcpb.outputs.bundle }}
+        run: gh release upload "${NEW_TAG}" "${BUNDLE}" --clobber
