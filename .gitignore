@@ -51,6 +51,4 @@ coverage/
 tmp/
 temp/
 
-# MCPB bundle
-*.mcpb
 .vitest/
