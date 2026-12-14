@@ -306,3 +306,58 @@ describe('a Backlog endpoint that never answers', () => {
     expect((err as BacklogTokenError).status).toBeUndefined();
   });
 });
+
+describe('a Backlog response that times out while reading its body', () => {
+  it.each([
+    ['successful token refresh', 200, () => refreshBacklogToken(config, 'rt')],
+    ['failed token refresh', 400, () => refreshBacklogToken(config, 'rt')],
+    [
+      'token verification',
+      200,
+      () => verifyBacklogToken('example.backlog.com', 'at'),
+    ],
+  ] as const)(
+    'reports a retryable error for %s',
+    async (_label, status, request) => {
+      vi.restoreAllMocks();
+      const controller = new AbortController();
+      const timeout = vi
+        .spyOn(AbortSignal, 'timeout')
+        .mockReturnValue(controller.signal);
+      vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, init) => {
+        const body = new ReadableStream<Uint8Array>(
+          {
+            start(stream) {
+              init?.signal?.addEventListener(
+                'abort',
+                () => stream.error(init.signal?.reason),
+                {
+                  once: true,
+                }
+              );
+            },
+            pull() {
+              controller.abort(
+                new DOMException('body timed out', 'TimeoutError')
+              );
+            },
+          },
+          { highWaterMark: 0 }
+        );
+        return new Response(body, { status });
+      });
+
+      try {
+        const error = await request().catch((err: unknown) => err);
+        expect(timeout).toHaveBeenCalledWith(15_000);
+        expect(controller.signal.aborted).toBe(true);
+        expect(error).toBeInstanceOf(BacklogTokenError);
+        expect(error).toHaveProperty('status', undefined);
+        expect(isGrantGone(error)).toBe(false);
+        expect(isTokenRejected(error)).toBe(false);
+      } finally {
+        vi.restoreAllMocks();
+      }
+    }
+  );
+});
