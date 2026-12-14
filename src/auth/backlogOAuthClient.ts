@@ -1,6 +1,8 @@
 import type { BacklogOAuthConfig } from './backlogOAuthConfig.js';
 import type { BacklogTokenData } from './tokenStore.js';
 
+const BACKLOG_REQUEST_TIMEOUT_MS = 15_000;
+
 // `status` is absent when no response arrived (DNS, refused, timeout): the retry case.
 // `errorCode` (RFC 6749 §5.2) is the only way to tell `invalid_grant` from `invalid_client`.
 export class BacklogTokenError extends Error {
@@ -11,6 +13,24 @@ export class BacklogTokenError extends Error {
   ) {
     super(message);
     this.name = 'BacklogTokenError';
+  }
+}
+
+// fetch resolves at the headers; the same deadline still applies to the body.
+async function readBacklogBody<T>(
+  body: Promise<T>,
+  signal: AbortSignal,
+  operation: 'refresh' | 'verify'
+): Promise<T> {
+  try {
+    return await body;
+  } catch (err) {
+    if (signal.aborted) {
+      throw new BacklogTokenError(
+        `Could not reach Backlog to ${operation} the token: ${String(err)}`
+      );
+    }
+    throw err;
   }
 }
 
@@ -84,6 +104,7 @@ export async function exchangeBacklogCode(
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: params.toString(),
+      signal: AbortSignal.timeout(BACKLOG_REQUEST_TIMEOUT_MS),
     }
   );
 
@@ -108,6 +129,7 @@ export async function refreshBacklogToken(
     refresh_token: refreshToken,
   });
 
+  const signal = AbortSignal.timeout(BACKLOG_REQUEST_TIMEOUT_MS);
   let response: Response;
   try {
     response = await fetch(
@@ -116,6 +138,7 @@ export async function refreshBacklogToken(
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: params.toString(),
+        signal,
       }
     );
   } catch (err) {
@@ -125,7 +148,7 @@ export async function refreshBacklogToken(
   }
 
   if (!response.ok) {
-    const text = await response.text();
+    const text = await readBacklogBody(response.text(), signal, 'refresh');
     throw new BacklogTokenError(
       `Backlog token refresh failed (${response.status}): ${text}`,
       response.status,
@@ -133,17 +156,19 @@ export async function refreshBacklogToken(
     );
   }
 
-  return await response.json();
+  return await readBacklogBody(response.json(), signal, 'refresh');
 }
 
 export async function verifyBacklogToken(
   domain: string,
   accessToken: string
 ): Promise<{ id: number; userId: string; name: string }> {
+  const signal = AbortSignal.timeout(BACKLOG_REQUEST_TIMEOUT_MS);
   let response: Response;
   try {
     response = await fetch(`https://${domain}/api/v2/users/myself`, {
       headers: { Authorization: `Bearer ${accessToken}` },
+      signal,
     });
   } catch (err) {
     throw new BacklogTokenError(
@@ -158,5 +183,5 @@ export async function verifyBacklogToken(
     );
   }
 
-  return await response.json();
+  return await readBacklogBody(response.json(), signal, 'verify');
 }
