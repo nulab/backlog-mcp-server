@@ -7,7 +7,7 @@ import { outputFields } from '../types/outputFields.js';
 import { DescriptionHelper } from '../createDescriptionHelper.js';
 import { resolveIdOrKey, resolveIdOrName } from '../utils/resolveIdOrKey.js';
 
-const getPullRequestSchema = buildToolSchema((t) => ({
+export const getPullRequestSchema = buildToolSchema((t) => ({
   projectId: z
     .number()
     .optional()

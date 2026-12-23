@@ -341,6 +341,7 @@ Tools for managing Git repositories and pull requests.
 - `get_pull_requests`: Returns list of pull requests for a repository.
 - `get_pull_requests_count`: Returns count of pull requests for a repository.
 - `get_pull_request`: Returns information about a specific pull request.
+- `get_pull_request_diff`: Lists changed files and unified text patches for a pull request. Set `ignoreWhitespace` to ignore whitespace changes. While `hasMore` is true, advance `offset` by the number of files returned, not the requested `count` (1–20, default 10). If one patch exceeds the response token limit, its file metadata includes `patchOmitted: true`.
 - `add_pull_request`: Creates a new pull request.
 - `update_pull_request`: Updates an existing pull request.
 - `get_pull_request_comments`: Returns list of comments for a pull request.

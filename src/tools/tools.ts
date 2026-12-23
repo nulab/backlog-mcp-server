@@ -32,6 +32,7 @@ import { getProjectListTool } from './getProjectList.js';
 import { getProjectUsersTool } from './getProjectUsers.js';
 import { getPullRequestTool } from './getPullRequest.js';
 import { getPullRequestCommentsTool } from './getPullRequestComments.js';
+import { getPullRequestDiffTool } from './getPullRequestDiff.js';
 import { getPullRequestsTool } from './getPullRequests.js';
 import { getPullRequestsCountTool } from './getPullRequestsCount.js';
 import { getResolutionsTool } from './getResolutions.js';
@@ -163,6 +164,7 @@ export const allTools = (
           getPullRequestsTool(backlog, helper),
           getPullRequestsCountTool(backlog, helper),
           getPullRequestTool(backlog, helper),
+          getPullRequestDiffTool(backlog, helper),
           addPullRequestTool(backlog, helper),
           updatePullRequestTool(backlog, helper),
           getPullRequestCommentsTool(backlog, helper),

@@ -282,6 +282,12 @@ PROJECT-KEYプロジェクトの「repo-name」リポジトリ内のすべての
 ```
 
 ```
+PROJECT-KEYプロジェクトの「repo-name」リポジトリのプルリクエスト#42の差分を、空白の変更を無視して取得してください。
+```
+
+`get_pull_request_diff` は変更ファイルとテキストの差分を返します。`ignoreWhitespace` で空白の変更を無視できます。`hasMore` が true の場合は、指定した `count`（1〜20、既定値10）ではなく、実際に返されたファイル数だけ `offset` を進めてください。1ファイルの差分だけでトークン上限を超える場合は、差分本文を省略し、ファイル情報に `patchOmitted: true` を付けます。
+
+```
 PROJECT-KEYプロジェクトの「repo-name」リポジトリで、ブランチ「feature/new-feature」から「main」への新しいプルリクエストを作成してください。
 ```
 
