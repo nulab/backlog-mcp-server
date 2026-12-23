@@ -48,7 +48,7 @@
     "@hono/node-server": "^2.1.13",
     "@modelcontextprotocol/hono": "^2.0.2",
     "@modelcontextprotocol/server": "^2.6.0",
-    "backlog-js": "^1.2.0",
+    "backlog-js": "^1.2.1",
     "env-var": "^8.0.0",
     "hono": "^5.0.3",
     "js-yaml": "^5.6.0",
