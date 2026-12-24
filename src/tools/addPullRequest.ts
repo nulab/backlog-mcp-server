@@ -77,6 +77,7 @@ export const addPullRequestTool = (
 > => {
   return {
     name: 'add_pull_request',
+    title: 'Add Pull Request',
     description: t(
       'TOOL_ADD_PULL_REQUEST_DESCRIPTION',
       'Creates a new pull request'

@@ -45,6 +45,7 @@ export const deleteVersionTool = (
 > => {
   return {
     name: 'delete_version',
+    title: 'Delete Version',
     description: t(
       'TOOL_DELETE_VERSION_DESCRIPTION',
       'Deletes a version from a project'

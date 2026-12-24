@@ -41,6 +41,7 @@ export const addDocumentTool = (
 > => {
   return {
     name: 'add_document',
+    title: 'Add Document',
     description: t(
       'TOOL_ADD_DOCUMENT_DESCRIPTION',
       'Adds a new document to the specified project.'

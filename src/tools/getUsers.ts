@@ -14,6 +14,7 @@ export const getUsersTool = (
 ): ToolDefinition<ReturnType<typeof getUsersSchema>, Entity.User.User> => {
   return {
     name: 'get_users',
+    title: 'Get Users',
     description: t(
       'TOOL_GET_USERS_DESCRIPTION',
       'Returns list of users in the Backlog space'

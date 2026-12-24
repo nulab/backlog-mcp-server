@@ -150,6 +150,7 @@ export const getIssuesTool = (
 ): ToolDefinition<ReturnType<typeof getIssuesSchema>, Entity.Issue.Issue> => {
   return {
     name: 'get_issues',
+    title: 'Get Issues',
     description: t('TOOL_GET_ISSUES_DESCRIPTION', 'Returns list of issues'),
     schema: z.object(getIssuesSchema(t)),
     importantFields: [

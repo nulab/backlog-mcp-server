@@ -47,6 +47,7 @@ export const addIssueCommentTool = (
 > => {
   return {
     name: 'add_issue_comment',
+    title: 'Add Issue Comment',
     description: t(
       'TOOL_ADD_ISSUE_COMMENT_DESCRIPTION',
       'Adds a comment to an issue'

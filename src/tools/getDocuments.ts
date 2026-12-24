@@ -28,6 +28,7 @@ export const getDocumentsTool = (
 > => {
   return {
     name: 'get_documents',
+    title: 'Get Documents',
     description: t(
       'TOOL_GET_DOCUMENTS_DESCRIPTION',
       'Gets a list of documents in a project.'

@@ -67,6 +67,7 @@ export const updateDocumentTool = (
   { t }: DescriptionHelper
 ): ToolDefinition<ReturnType<typeof metadataSchema>, DocumentSummary> => ({
   name: 'update_document',
+  title: 'Update Document',
   description: t(
     'TOOL_UPDATE_DOCUMENT_DESCRIPTION',
     'Updates a document title or emoji. Supply at least one field. Omitted fields keep their current values. Use update_document_content to replace the body.'
@@ -90,6 +91,7 @@ export const updateDocumentContentTool = (
   { t }: DescriptionHelper
 ): ToolDefinition<ReturnType<typeof contentSchema>, ContentUpdateSummary> => ({
   name: 'update_document_content',
+  title: 'Replace Document Content',
   description: t(
     'TOOL_UPDATE_DOCUMENT_CONTENT_DESCRIPTION',
     'Replaces the entire document body with Pandoc Markdown. Read the whole current body with get_document before making a partial edit, then send the full edited body. The result is a summary. Read the document again before editing further because Backlog normalizes Markdown. On HTTP 409, read the latest body and reapply the edit before retrying. When present, code explains why the body was left unchanged. NO_CHANGE means the body was already current. If markdownIsFallback is true, the stored Markdown may be stale. Stop editing and ask the user to check the document in Backlog.'

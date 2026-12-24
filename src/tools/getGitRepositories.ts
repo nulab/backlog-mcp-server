@@ -37,6 +37,7 @@ export const getGitRepositoriesTool = (
 > => {
   return {
     name: 'get_git_repositories',
+    title: 'Get Git Repositories',
     description: t(
       'TOOL_GET_GIT_REPOSITORIES_DESCRIPTION',
       'Returns list of Git repositories for a project'

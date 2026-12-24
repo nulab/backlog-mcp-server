@@ -55,6 +55,7 @@ export const getIssueCommentsTool = (
 > => {
   return {
     name: 'get_issue_comments',
+    title: 'Get Issue Comments',
     description: t(
       'TOOL_GET_ISSUE_COMMENTS_DESCRIPTION',
       'Returns list of comments for an issue'

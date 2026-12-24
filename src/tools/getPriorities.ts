@@ -17,6 +17,7 @@ export const getPrioritiesTool = (
 > => {
   return {
     name: 'get_priorities',
+    title: 'Get Priorities',
     description: t(
       'TOOL_GET_PRIORITIES_DESCRIPTION',
       'Returns list of priorities'

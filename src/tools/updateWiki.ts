@@ -35,6 +35,7 @@ export const updateWikiTool = (
 ): ToolDefinition<ReturnType<typeof updateWikiSchema>, Entity.Wiki.Wiki> => {
   return {
     name: 'update_wiki',
+    title: 'Update Wiki Page',
     description: t(
       'TOOL_UPDATE_WIKI_DESCRIPTION',
       'Updates an existing wiki page'

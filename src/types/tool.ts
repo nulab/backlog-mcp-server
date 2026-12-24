@@ -10,6 +10,7 @@ export type ToolContext = {
 
 export type ToolDefinition<Shape extends z.ZodRawShape, Result> = {
   name: string;
+  title?: string;
   description: string;
   schema: z.ZodObject<Shape>;
   outputFields: readonly (keyof Result)[];
@@ -36,6 +37,7 @@ export const buildToolSchema = <T extends z.ZodRawShape>(
 // content, base64 cut at the token limit). They give up field picking and the token limit.
 export type NativeContentToolDefinition<Shape extends z.ZodRawShape> = {
   name: string;
+  title?: string;
   description: string;
   schema: z.ZodObject<Shape>;
   handler: (input: z.infer<z.ZodObject<Shape>>) => Promise<CallToolResult>;

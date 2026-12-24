@@ -65,6 +65,7 @@ export const getPullRequestsCountTool = (
 > => {
   return {
     name: 'get_pull_requests_count',
+    title: 'Count Pull Requests',
     description: t(
       'TOOL_GET_PULL_REQUESTS_COUNT_DESCRIPTION',
       'Returns count of pull requests for a repository'

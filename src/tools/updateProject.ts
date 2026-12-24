@@ -79,6 +79,7 @@ export const updateProjectTool = (
 > => {
   return {
     name: 'update_project',
+    title: 'Update Project',
     description: t(
       'TOOL_UPDATE_PROJECT_DESCRIPTION',
       'Updates an existing project'

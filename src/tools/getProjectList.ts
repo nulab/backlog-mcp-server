@@ -36,6 +36,7 @@ export const getProjectListTool = (
 > => {
   return {
     name: 'get_project_list',
+    title: 'List Projects',
     description: t(
       'TOOL_GET_PROJECT_LIST_DESCRIPTION',
       'Returns list of projects'

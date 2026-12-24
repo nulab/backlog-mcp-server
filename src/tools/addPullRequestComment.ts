@@ -57,6 +57,7 @@ export const addPullRequestCommentTool = (
 > => {
   return {
     name: 'add_pull_request_comment',
+    title: 'Add Pull Request Comment',
     description: t(
       'TOOL_ADD_PULL_REQUEST_COMMENT_DESCRIPTION',
       'Adds a comment to a pull request'

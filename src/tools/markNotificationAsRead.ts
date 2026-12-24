@@ -30,6 +30,7 @@ export const markNotificationAsReadTool = (
 > => {
   return {
     name: 'mark_notification_as_read',
+    title: 'Mark Notification as Read',
     description: t(
       'TOOL_MARK_NOTIFICATION_AS_READ_DESCRIPTION',
       'Mark a notification as read'

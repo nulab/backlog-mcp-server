@@ -99,6 +99,7 @@ export function getIssueContextTool(
 ): ToolDefinition<ReturnType<typeof input>, IssueContext> {
   return {
     name: 'get_issue_context',
+    title: 'Get Issue Context',
     description: t(
       'TOOL_GET_ISSUE_CONTEXT_DESCRIPTION',
       'Read an issue, its 5 latest comments, and up to 10 related issues together. Useful for status and blockers. Use the individual tools for more history or fields.'

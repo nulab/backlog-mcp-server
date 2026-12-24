@@ -23,6 +23,7 @@ export const getDocumentTreeTool = (
 > => {
   return {
     name: 'get_document_tree',
+    title: 'Get Document Tree',
     description: t(
       'TOOL_GET_DOCUMENT_TREE_DESCRIPTION',
       'Gets the document tree of a project.'

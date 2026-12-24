@@ -75,6 +75,7 @@ export const getPullRequestCommentsTool = (
 > => {
   return {
     name: 'get_pull_request_comments',
+    title: 'Get Pull Request Comments',
     description: t(
       'TOOL_GET_PULL_REQUEST_COMMENTS_DESCRIPTION',
       'Returns list of comments for a pull request'

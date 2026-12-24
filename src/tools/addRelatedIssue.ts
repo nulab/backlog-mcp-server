@@ -45,6 +45,7 @@ export const addRelatedIssueTool = (
 > => {
   return {
     name: 'add_related_issue',
+    title: 'Link Related Issue',
     description: t(
       'TOOL_ADD_RELATED_ISSUE_DESCRIPTION',
       'Relates an issue to another issue'

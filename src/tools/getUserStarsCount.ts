@@ -39,6 +39,7 @@ export const getUserStarsCountTool = (
 > => {
   return {
     name: 'get_user_stars_count',
+    title: 'Count User Stars',
     description: t(
       'TOOL_GET_USER_STARS_COUNT_DESCRIPTION',
       'Returns the count of stars received by a user'

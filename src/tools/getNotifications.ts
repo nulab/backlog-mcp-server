@@ -36,6 +36,7 @@ export const getNotificationsTool = (
 > => {
   return {
     name: 'get_notifications',
+    title: 'Get Notifications',
     description: t(
       'TOOL_GET_NOTIFICATIONS_DESCRIPTION',
       'Returns list of notifications'

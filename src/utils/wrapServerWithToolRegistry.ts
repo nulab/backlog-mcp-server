@@ -13,7 +13,7 @@ export interface BacklogMCPServer extends McpServer {
     description: string,
     schema: StandardSchemaWithJSON,
     handler: ToolCallback<StandardSchemaWithJSON>,
-    annotations?: ToolAnnotations
+    metadata?: { title?: string; annotations?: ToolAnnotations }
   ) => void;
 }
 
@@ -26,13 +26,7 @@ export function wrapServerWithToolRegistry(
     s.__registeredToolNames = new Set();
   }
 
-  s.registerOnce = (
-    name: string,
-    description: string,
-    schema: StandardSchemaWithJSON,
-    handler: ToolCallback<StandardSchemaWithJSON>,
-    annotations?: ToolAnnotations
-  ) => {
+  s.registerOnce = (name, description, schema, handler, metadata) => {
     if (s.__registeredToolNames!.has(name)) {
       console.warn(`Skipping duplicate tool registration: ${name}`);
       return;
@@ -40,7 +34,7 @@ export function wrapServerWithToolRegistry(
     s.__registeredToolNames!.add(name);
     s.registerTool(
       name,
-      { description, inputSchema: schema, annotations },
+      { description, inputSchema: schema, ...metadata },
       handler
     );
   };

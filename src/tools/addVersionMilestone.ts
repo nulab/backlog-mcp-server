@@ -51,6 +51,7 @@ export const addVersionMilestoneTool = (
 > => {
   return {
     name: 'add_version_milestone',
+    title: 'Add Version or Milestone',
     description: t(
       'TOOL_ADD_VERSION_MILESTONE_DESCRIPTION',
       'Creates a new version milestone'

@@ -56,6 +56,7 @@ export const getDocumentTool = (
 ): ToolDefinition<ReturnType<typeof getDocumentSchema>, DocumentSlice> => {
   return {
     name: 'get_document',
+    title: 'Get Document',
     description: t(
       'TOOL_GET_DOCUMENT_DESCRIPTION',
       'Gets information about a document. The content is returned as plain text in `plain`, up to `limit` characters at a time; when `nextStart` is present, the rest can be read by calling again with `start` set to it.'

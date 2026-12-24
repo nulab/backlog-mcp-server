@@ -21,6 +21,7 @@ export const getDocumentCommentsTool = (
 > => {
   return {
     name: 'get_document_comments',
+    title: 'Get Document Comments',
     description: t(
       'TOOL_GET_DOCUMENT_COMMENTS_DESCRIPTION',
       'Returns list of comments (with their replies) for a document.'

@@ -279,6 +279,7 @@ export const getIssueAttachmentTool = (
 ): NativeContentToolDefinition<ReturnType<typeof getIssueAttachmentSchema>> => {
   return {
     name: 'get_issue_attachment',
+    title: 'Get Issue Attachment',
     description: t(
       'TOOL_GET_ISSUE_ATTACHMENT_DESCRIPTION',
       "Downloads one attachment of an issue. Returns it as MCP image or embedded resource content by default, or as base64 in a JSON object with `format: 'base64'`. Call get_issue first to obtain the attachmentId from the issue's `attachments` array."

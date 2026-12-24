@@ -45,6 +45,7 @@ export const removeRelatedIssueTool = (
 > => {
   return {
     name: 'remove_related_issue',
+    title: 'Unlink Related Issue',
     description: t(
       'TOOL_REMOVE_RELATED_ISSUE_DESCRIPTION',
       'Removes the relation between an issue and a related issue'

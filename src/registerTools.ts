@@ -9,6 +9,7 @@ import { BacklogMCPServer } from './utils/wrapServerWithToolRegistry.js';
 
 type RegistrableTool = {
   name: string;
+  title?: string;
   description: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   schema: z.ZodObject<any>;
@@ -85,9 +86,7 @@ function registerToolsets<TTool extends RegistrableTool>({
         tool.description,
         schema,
         handler,
-        // Derived from the bare name, so that `--prefix` cannot change what a
-        // client is told the tool does.
-        toolAnnotationsFor(tool.name)
+        { title: tool.title, annotations: toolAnnotationsFor(tool.name) }
       );
     }
   }

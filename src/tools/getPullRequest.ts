@@ -48,6 +48,7 @@ export const getPullRequestTool = (
 > => {
   return {
     name: 'get_pull_request',
+    title: 'Get Pull Request',
     description: t(
       'TOOL_GET_PULL_REQUEST_DESCRIPTION',
       'Returns information about a specific pull request'

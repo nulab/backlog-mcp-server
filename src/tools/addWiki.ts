@@ -29,6 +29,7 @@ export const addWikiTool = (
 ): ToolDefinition<ReturnType<typeof addWikiSchema>, Entity.Wiki.Wiki> => {
   return {
     name: 'add_wiki',
+    title: 'Add Wiki Page',
     description: t('TOOL_ADD_WIKI_DESCRIPTION', 'Creates a new wiki page'),
     schema: z.object(addWikiSchema(t)),
     returnsList: false,

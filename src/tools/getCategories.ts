@@ -37,6 +37,7 @@ export const getCategoriesTool = (
 > => {
   return {
     name: 'get_categories',
+    title: 'Get Categories',
     description: t(
       'TOOL_GET_CATEGORIES_DESCRIPTION',
       'Returns list of categories for a project'

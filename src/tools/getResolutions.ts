@@ -17,6 +17,7 @@ export const getResolutionsTool = (
 > => {
   return {
     name: 'get_resolutions',
+    title: 'Get Resolutions',
     description: t(
       'TOOL_GET_RESOLUTIONS_DESCRIPTION',
       'Returns list of issue resolutions'
