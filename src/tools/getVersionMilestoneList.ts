@@ -37,6 +37,7 @@ export const getVersionMilestoneListTool = (
 > => {
   return {
     name: 'get_version_milestone_list',
+    title: 'List Versions and Milestones',
     description: t(
       'TOOL_GET_VERSION_MILESTONE_LIST_DESCRIPTION',
       'Returns list of versions/milestones in the Backlog space'

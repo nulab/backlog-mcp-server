@@ -28,6 +28,7 @@ export const getIssueTool = (
 ): ToolDefinition<ReturnType<typeof getIssueSchema>, Entity.Issue.Issue> => {
   return {
     name: 'get_issue',
+    title: 'Get Issue',
     description: t(
       'TOOL_GET_ISSUE_DESCRIPTION',
       'Returns information about a specific issue'

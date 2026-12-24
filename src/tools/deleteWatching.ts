@@ -21,6 +21,7 @@ export const deleteWatchingTool = (
 > => {
   return {
     name: 'delete_watching',
+    title: 'Stop Watching Issue',
     description: t(
       'TOOL_DELETE_WATCHING_DESCRIPTION',
       'Deletes a watch from an issue'

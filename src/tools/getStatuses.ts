@@ -37,6 +37,7 @@ export const getStatusesTool = (
 > => {
   return {
     name: 'get_statuses',
+    title: 'Get Statuses',
     description: t(
       'TOOL_GET_STATUSES_DESCRIPTION',
       'Returns list of statuses for a project'

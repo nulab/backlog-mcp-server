@@ -14,6 +14,7 @@ export const getSpaceTool = (
 ): ToolDefinition<ReturnType<typeof getSpaceSchema>, Entity.Space.Space> => {
   return {
     name: 'get_space',
+    title: 'Get Space',
     description: t(
       'TOOL_GET_SPACE_DESCRIPTION',
       'Returns information about the Backlog space'

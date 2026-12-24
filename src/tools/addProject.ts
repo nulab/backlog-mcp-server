@@ -56,6 +56,7 @@ export const addProjectTool = (
 > => {
   return {
     name: 'add_project',
+    title: 'Add Project',
     description: t('TOOL_ADD_PROJECT_DESCRIPTION', 'Creates a new project'),
     schema: z.object(addProjectSchema(t)),
     returnsList: false,

@@ -17,6 +17,7 @@ export const resetUnreadNotificationCountTool = (
 > => {
   return {
     name: 'reset_unread_notification_count',
+    title: 'Reset Unread Notification Count',
     description: t(
       'TOOL_RESET_UNREAD_NOTIFICATION_COUNT_DESCRIPTION',
       'Reset unread notification count'

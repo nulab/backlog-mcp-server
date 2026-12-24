@@ -22,6 +22,7 @@ export const updateWatchingTool = (
 > => {
   return {
     name: 'update_watching',
+    title: 'Update Watch Note',
     description: t(
       'TOOL_UPDATE_WATCHING_DESCRIPTION',
       'Updates an existing watch note'

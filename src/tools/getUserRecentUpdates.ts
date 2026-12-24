@@ -66,6 +66,7 @@ export const getUserRecentUpdatesTool = (
 > => {
   return {
     name: 'get_user_recent_updates',
+    title: 'Get Recent User Activity',
     description: t(
       'TOOL_GET_USER_RECENT_UPDATES_DESCRIPTION',
       'Returns recent updates (activities) for a specific user'

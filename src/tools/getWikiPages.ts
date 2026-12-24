@@ -43,6 +43,7 @@ export const getWikiPagesTool = (
 > => {
   return {
     name: 'get_wiki_pages',
+    title: 'Get Wiki Pages',
     description: t(
       'TOOL_GET_WIKI_PAGES_DESCRIPTION',
       'Returns list of Wiki pages'

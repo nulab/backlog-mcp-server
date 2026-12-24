@@ -31,6 +31,7 @@ export const deleteIssueTool = (
 ): ToolDefinition<ReturnType<typeof deleteIssueSchema>, Entity.Issue.Issue> => {
   return {
     name: 'delete_issue',
+    title: 'Delete Issue',
     description: t('TOOL_DELETE_ISSUE_DESCRIPTION', 'Deletes an issue'),
     schema: z.object(deleteIssueSchema(t)),
     returnsList: false,

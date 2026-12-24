@@ -21,6 +21,7 @@ export const getWatchingListCountTool = (
 > => {
   return {
     name: 'get_watching_list_count',
+    title: 'Count Watched Issues',
     description: t(
       'TOOL_GET_WATCHING_LIST_COUNT_DESCRIPTION',
       'Returns count of watching items for a user'

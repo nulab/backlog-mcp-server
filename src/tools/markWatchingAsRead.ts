@@ -30,6 +30,7 @@ export const markWatchingAsReadTool = (
 > => {
   return {
     name: 'mark_watching_as_read',
+    title: 'Mark Watch as Read',
     description: t(
       'TOOL_MARK_WATCHING_AS_READ_DESCRIPTION',
       'Mark a watch as read'

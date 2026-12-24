@@ -18,6 +18,7 @@ export const getWikiTool = (
 ): ToolDefinition<ReturnType<typeof getWikiSchema>, Entity.Wiki.Wiki> => {
   return {
     name: 'get_wiki',
+    title: 'Get Wiki Page',
     description: t(
       'TOOL_GET_WIKI_DESCRIPTION',
       'Returns information about a specific wiki page'

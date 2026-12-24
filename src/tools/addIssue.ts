@@ -121,6 +121,7 @@ export const addIssueTool = (
 ): ToolDefinition<ReturnType<typeof addIssueSchema>, Entity.Issue.Issue> => {
   return {
     name: 'add_issue',
+    title: 'Add Issue',
     description: t(
       'TOOL_ADD_ISSUE_DESCRIPTION',
       'Creates a new issue in the specified project.'

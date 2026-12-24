@@ -37,6 +37,7 @@ export const getWikisCountTool = (
 > => {
   return {
     name: 'get_wikis_count',
+    title: 'Count Wiki Pages',
     description: t(
       'TOOL_GET_WIKIS_COUNT_DESCRIPTION',
       'Returns count of wiki pages in a project'

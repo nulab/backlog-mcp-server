@@ -206,6 +206,7 @@ export const updateIssueTool = (
 ): ToolDefinition<ReturnType<typeof updateIssueSchema>, Entity.Issue.Issue> => {
   return {
     name: 'update_issue',
+    title: 'Update Issue',
     description: t(
       'TOOL_UPDATE_ISSUE_DESCRIPTION',
       'Updates an existing issue'

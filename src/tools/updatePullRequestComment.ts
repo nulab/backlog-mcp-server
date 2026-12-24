@@ -58,6 +58,7 @@ export const updatePullRequestCommentTool = (
 > => {
   return {
     name: 'update_pull_request_comment',
+    title: 'Update Pull Request Comment',
     description: t(
       'TOOL_UPDATE_PULL_REQUEST_COMMENT_DESCRIPTION',
       'Updates a comment on a pull request'

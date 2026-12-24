@@ -35,6 +35,7 @@ export function listOrganizationsTool(
 ): ToolDefinition<Record<string, never>, OrganizationOutput> {
   return {
     name: 'list_organizations',
+    title: 'List Organizations',
     description: t(
       'TOOL_LIST_ORGANIZATIONS_DESCRIPTION',
       'List configured Backlog organizations and identify the default organization.'

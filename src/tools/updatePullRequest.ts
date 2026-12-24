@@ -83,6 +83,7 @@ export const updatePullRequestTool = (
 > => {
   return {
     name: 'update_pull_request',
+    title: 'Update Pull Request',
     description: t(
       'TOOL_UPDATE_PULL_REQUEST_DESCRIPTION',
       'Updates an existing pull request'

@@ -90,6 +90,7 @@ export const getPullRequestDiffTool = (
   { t }: DescriptionHelper
 ): ToolDefinition<ReturnType<typeof schema>, DiffPage> => ({
   name: 'get_pull_request_diff',
+  title: 'Get Pull Request Diff',
   description: t(
     'TOOL_GET_PULL_REQUEST_DIFF_DESCRIPTION',
     'Returns changed files and unified text patches for a pull request. Check diffType for unavailable patches. patchOmitted means a single file exceeded the response budget. If hasMore is true, advance offset by the number of files returned.'

@@ -43,6 +43,7 @@ export const updateIssueCommentTool = (
 > => {
   return {
     name: 'update_issue_comment',
+    title: 'Update Issue Comment',
     description: t(
       'TOOL_UPDATE_ISSUE_COMMENT_DESCRIPTION',
       'Updates a comment on an issue'

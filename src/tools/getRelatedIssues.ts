@@ -37,6 +37,7 @@ export const getRelatedIssuesTool = (
 > => {
   return {
     name: 'get_related_issues',
+    title: 'Get Related Issues',
     description: t(
       'TOOL_GET_RELATED_ISSUES_DESCRIPTION',
       'Returns list of issues related to a specific issue'

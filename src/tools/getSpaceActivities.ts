@@ -45,6 +45,7 @@ export const getSpaceActivitiesTool = (
 > => {
   return {
     name: 'get_space_activities',
+    title: 'Get Space Activities',
     description: t(
       'TOOL_GET_SPACE_ACTIVITIES_DESCRIPTION',
       'Returns list of space activities'

@@ -40,6 +40,7 @@ export const addCategoryTool = (
 > => {
   return {
     name: 'add_category',
+    title: 'Add Category',
     description: t(
       'TOOL_ADD_CATEGORY_DESCRIPTION',
       'Creates a new category for a project'

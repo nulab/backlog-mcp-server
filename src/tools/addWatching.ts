@@ -31,6 +31,7 @@ export const addWatchingTool = (
 > => {
   return {
     name: 'add_watching',
+    title: 'Watch Issue',
     description: t(
       'TOOL_ADD_WATCHING_DESCRIPTION',
       'Adds a new watch to an issue'

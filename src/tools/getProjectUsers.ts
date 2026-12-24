@@ -37,6 +37,7 @@ export const getProjectUsersTool = (
 > => {
   return {
     name: 'get_project_users',
+    title: 'Get Project Users',
     description: t(
       'TOOL_GET_PROJECT_USERS_DESCRIPTION',
       'Returns list of users in a specific project'

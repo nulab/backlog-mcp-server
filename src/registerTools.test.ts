@@ -4,6 +4,7 @@ import type { BacklogClientRegistry } from './utils/backlogClientRegistry.js';
 import type { Client } from 'backlog-js';
 import { DescriptionHelper } from './createDescriptionHelper';
 import { describe, it, expect, vi, type Mock } from 'vite-plus/test';
+import { organizationTools } from './tools/organizations.js';
 import { allTools } from './tools/tools';
 import { buildToolsetGroup } from './utils/toolsetUtils.js';
 import { wrapServerWithToolRegistry } from './utils/wrapServerWithToolRegistry.js';
@@ -182,6 +183,44 @@ describe('registerTools', () => {
       expect.objectContaining({ name: 'get_issue_attachment' }),
       expect.objectContaining({ useOrganization: false })
     );
+  });
+
+  it('publishes the display title of every built-in tool independently of the prefix', () => {
+    const registerTool = vi.fn();
+    const server = wrapServerWithToolRegistry({
+      registerTool,
+    } as unknown as McpServer);
+    const group = buildToolsetGroup(
+      mockBacklog,
+      mockHelper,
+      ['all'],
+      mockRegistry
+    );
+    group.toolsets.push(
+      ...organizationTools(mockRegistry, mockHelper).toolsets
+    );
+    registerTools(server, group, {
+      useFields: false,
+      maxTokens: 1000,
+      prefix: 'backlog.',
+      useOrganization: true,
+    });
+
+    const titles = new Map(
+      registerTool.mock.calls.map(([name, config]) => [name, config.title])
+    );
+    for (const set of group.toolsets) {
+      for (const tool of [...set.tools, ...(set.nativeContentTools ?? [])]) {
+        expect(tool.title, tool.name).toMatch(/\S/);
+        expect(titles.get(`backlog.${tool.name}`), tool.name).toBe(tool.title);
+      }
+    }
+    expect(titles.get('backlog.get_issue')).toBe('Get Issue');
+    expect(titles.get('backlog.get_issue_attachment')).toBe(
+      'Get Issue Attachment'
+    );
+    expect(titles.get('backlog.get_issue_context')).toBe('Get Issue Context');
+    expect(titles.get('backlog.list_organizations')).toBe('List Organizations');
   });
 
   it('registers each tool with the annotations its name implies', () => {

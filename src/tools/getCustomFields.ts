@@ -39,6 +39,7 @@ export const getCustomFieldsTool = (
 
   return {
     name: 'get_custom_fields',
+    title: 'Get Custom Fields',
     description: t(
       'TOOL_GET_CUSTOM_FIELDS_DESCRIPTION',
       'Returns list of custom fields for a project'

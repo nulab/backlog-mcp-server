@@ -127,6 +127,7 @@ export const countIssuesTool = (
 > => {
   return {
     name: 'count_issues',
+    title: 'Count Issues',
     description: t('TOOL_COUNT_ISSUES_DESCRIPTION', 'Returns count of issues'),
     schema: z.object(countIssuesSchema(t)),
     returnsList: false,

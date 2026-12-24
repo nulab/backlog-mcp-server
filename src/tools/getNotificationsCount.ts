@@ -34,6 +34,7 @@ export const getNotificationsCountTool = (
 > => {
   return {
     name: 'count_notifications',
+    title: 'Count Notifications',
     description: t(
       'TOOL_COUNT_NOTIFICATIONS_DESCRIPTION',
       'Returns count of notifications'

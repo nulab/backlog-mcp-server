@@ -14,6 +14,7 @@ export const getMyselfTool = (
 ): ToolDefinition<ReturnType<typeof getMyselfSchema>, Entity.User.User> => {
   return {
     name: 'get_myself',
+    title: 'Get Current User',
     description: t(
       'TOOL_GET_MYSELF_DESCRIPTION',
       'Returns information about the authenticated user'

@@ -37,6 +37,7 @@ export const getIssueTypesTool = (
 > => {
   return {
     name: 'get_issue_types',
+    title: 'Get Issue Types',
     description: t(
       'TOOL_GET_ISSUE_TYPES_DESCRIPTION',
       'Returns list of issue types for a project'

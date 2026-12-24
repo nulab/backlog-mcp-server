@@ -66,6 +66,7 @@ export const updateVersionMilestoneTool = (
 > => {
   return {
     name: 'update_version_milestone',
+    title: 'Update Version or Milestone',
     description: t(
       'TOOL_UPDATE_VERSION_MILESTONE_DESCRIPTION',
       'Updates an existing version milestone'

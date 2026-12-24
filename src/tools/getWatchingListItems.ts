@@ -21,6 +21,7 @@ export const getWatchingListItemsTool = (
 > => {
   return {
     name: 'get_watching_list_items',
+    title: 'List Watched Issues',
     description: t(
       'TOOL_GET_WATCHING_LIST_ITEMS_DESCRIPTION',
       'Returns list of watching items for a user'
