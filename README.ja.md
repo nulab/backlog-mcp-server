@@ -241,6 +241,10 @@ ENABLE_TOOLSETS="space,project,issue"
 
 > 🧩 ヒント: `project` ツールセットは、他の多くのツールがエントリポイントとしてプロジェクトデータに依存しているため、強く推奨されます。
 
+`space` の `get_teams` でチーム一覧とメンバーを取得できます。既定では20件ずつ返るため、続きは `offset` と `count`（1〜100）で取得してください。特定のチームは `get_team` に `teamId` を、プロジェクト別の一覧は `project` の `get_project_teams` に `projectId` または `projectKey` を指定します。
+
+`space` の `update_team` でチーム名やメンバーを更新できます。`members` には更新後のメンバー全員の数値ユーザーIDを指定してください。空配列は指定できません。名前だけ変更するときは `members` を省略します。
+
 ## 利用可能なツール
 
 以下のような Backlog 機能に対応するツールを提供しています：

@@ -44,6 +44,7 @@ const WRITE_TOOLS: Record<
   update_project: { destructiveHint: true, idempotentHint: true },
   update_pull_request: { destructiveHint: true, idempotentHint: true },
   update_pull_request_comment: { destructiveHint: true, idempotentHint: true },
+  update_team: { destructiveHint: true, idempotentHint: true },
   update_version_milestone: { destructiveHint: true, idempotentHint: true },
   update_watching: { destructiveHint: true, idempotentHint: true },
   update_wiki: { destructiveHint: true, idempotentHint: true },

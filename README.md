@@ -276,6 +276,9 @@ Tools for managing Backlog space settings and general information.
 
 - `get_space`: Returns information about the Backlog space.
 - `get_users`: Returns list of users in the Backlog space.
+- `get_teams`: Lists teams and their members. Use `offset`, `count` (1–100, default 20), and `order` for pagination.
+- `get_team`: Returns a team and its members by numeric `teamId`.
+- `update_team`: Updates the name or membership of a team. Supply all desired numeric user IDs in `members` (non-empty), or omit it to keep membership unchanged.
 - `get_myself`: Returns information about the authenticated user.
 
 ### Toolset: `project`
@@ -286,6 +289,7 @@ Tools for managing projects, categories, custom fields, and issue types.
 - `add_project`: Creates a new project.
 - `get_project`: Returns information about a specific project.
 - `get_project_users`: Returns list of users in a specific project.
+- `get_project_teams`: Lists teams and their members by `projectId` or `projectKey`.
 - `update_project`: Updates an existing project.
 
 ### Toolset: `issue`
