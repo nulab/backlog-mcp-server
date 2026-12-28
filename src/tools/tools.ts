@@ -1,3 +1,9 @@
+import {
+  getTeamTool,
+  getTeamsTool,
+  getProjectTeamsTool,
+  updateTeamTool,
+} from './teams.js';
 import type { Client } from 'backlog-js';
 import { DescriptionHelper } from '../createDescriptionHelper.js';
 import { ToolsetGroup } from '../types/toolsets.js';
@@ -87,6 +93,9 @@ export const allTools = (
           getSpaceTool(backlog, helper),
           getSpaceActivitiesTool(backlog, helper),
           getUsersTool(backlog, helper),
+          getTeamsTool(backlog, helper),
+          getTeamTool(backlog, helper),
+          updateTeamTool(backlog, helper),
           getUserStarsCountTool(backlog, helper),
           getMyselfTool(backlog, helper),
           getUserRecentUpdatesTool(backlog, helper),
@@ -102,6 +111,7 @@ export const allTools = (
           addProjectTool(backlog, helper),
           getProjectTool(backlog, helper),
           getProjectUsersTool(backlog, helper),
+          getProjectTeamsTool(backlog, helper),
           updateProjectTool(backlog, helper),
         ],
       },

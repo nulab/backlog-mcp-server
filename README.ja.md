@@ -162,7 +162,15 @@ MCPサーバーをネットワーク経由で公開する場合、OAuth 2.0認�
 
 > **注意:** OAuth有効時は `BACKLOG_API_KEY` は**不要**です。各ユーザーが自分のBacklogアカウントで認証します。
 
-#### 使用例
+##### チームの取得と更新
+
+`space` の `get_teams` でチーム一覧とメンバーを取得できます。既定では20件ずつ返るため、続きは `offset` と `count`（1〜100）で取得してください。特定のチームは `get_team` に `teamId` を、プロジェクト別の一覧は `project` の `get_project_teams` に `projectId` または `projectKey` を指定します。
+
+`space` の `update_team` でチーム名やメンバーを更新できます。`members` には更新後のメンバー全員の数値ユーザーIDを指定してください。空配列は指定できません。名前だけ変更するときは `members` を省略します。
+
+各メンバーの情報は `id`、`userId`、`name` に絞られます。メールアドレスが必要な場合は、数値の `id` を使って `get_users` の結果と照合してください。メンバーがいないチームでは `members` が省略されます。
+
+## 使用例
 
 ```bash
 BACKLOG_DOMAIN=your-space.backlog.com \
