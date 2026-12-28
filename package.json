@@ -45,13 +45,13 @@
     "build"
   ],
   "dependencies": {
-    "@hono/node-server": "^2.1.13",
+    "@hono/node-server": "^2.2.0",
     "@modelcontextprotocol/hono": "^2.0.2",
     "@modelcontextprotocol/server": "^2.6.0",
     "backlog-js": "^1.2.1",
     "env-var": "^8.0.0",
-    "hono": "^5.0.3",
-    "js-yaml": "^5.6.0",
+    "hono": "^5.0.5",
+    "js-yaml": "^5.6.1",
     "pino": "^10.4.0",
     "yargs": "^18.2.1",
     "zod": "^4.6.7"
