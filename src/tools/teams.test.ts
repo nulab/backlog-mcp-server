@@ -1,3 +1,4 @@
+import { compactResponse } from '../handlers/transformers/wrapWithCompactResponse.js';
 import type { Client } from 'backlog-js';
 import { describe, it, expect, vi, beforeEach } from 'vite-plus/test';
 import { createDescriptionHelper } from '../createDescriptionHelper.js';
@@ -16,16 +17,26 @@ describe('team tools', () => {
   const team = {
     id: 5,
     name: 'Support',
-    members: [{ id: 3, mailAddress: 'member@example.com' }],
+    members: [
+      {
+        id: 3,
+        userId: 'support',
+        name: 'Alex',
+        roleType: 2,
+        mailAddress: 'member@example.com',
+      },
+    ],
   };
   beforeEach(() => {
     vi.clearAllMocks();
   });
   it('returns membership for a team', async () => {
     get.mockResolvedValueOnce(team);
-    expect(await getTeamTool(client, helper).handler({ teamId: 5 })).toEqual(
-      team
-    );
+    const result = await getTeamTool(client, helper).handler({ teamId: 5 });
+    expect(compactResponse(result)).toEqual({
+      ...team,
+      members: [{ id: 3, userId: 'support', name: 'Alex' }],
+    });
     expect(get).toHaveBeenCalledWith('teams/5');
   });
   it('passes paging options and excludes MCP fields', async () => {

@@ -281,6 +281,8 @@ Tools for managing Backlog space settings and general information.
 - `update_team`: Updates the name or membership of a team. Supply all desired numeric user IDs in `members` (non-empty), or omit it to keep membership unchanged.
 - `get_myself`: Returns information about the authenticated user.
 
+Team tools return only `id`, `userId`, and `name` for each member. To look up email addresses, match the numeric `id` against the results of `get_users`. Teams with no members omit `members`.
+
 ### Toolset: `project`
 
 Tools for managing projects, categories, custom fields, and issue types.
