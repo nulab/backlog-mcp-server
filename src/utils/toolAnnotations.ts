@@ -64,9 +64,18 @@ const ANNOTATIONS_BY_VERB: Record<string, ToolAnnotations> = Object.assign(
   }
 );
 
+// Tools whose name does not tell the whole story.
+const ANNOTATIONS_BY_NAME: Record<string, ToolAnnotations> = Object.assign(
+  Object.create(null),
+  {
+    // Not idempotent: it also takes a `comment`, and every call adds another one.
+    update_issue: { ...UPDATE, idempotentHint: false },
+  }
+);
+
 // `undefined` rather than a default so an unknown verb fails a test. Takes the bare name:
 // the hints must not depend on the `--prefix` flag.
 export function toolAnnotationsFor(name: string): ToolAnnotations | undefined {
   const verb = name.split('_')[0];
-  return ANNOTATIONS_BY_VERB[verb];
+  return ANNOTATIONS_BY_NAME[name] ?? ANNOTATIONS_BY_VERB[verb];
 }

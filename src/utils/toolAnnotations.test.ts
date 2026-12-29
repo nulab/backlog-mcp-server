@@ -39,7 +39,8 @@ const WRITE_TOOLS: Record<
   add_wiki: { destructiveHint: false, idempotentHint: false },
   update_document: { destructiveHint: true, idempotentHint: true },
   update_document_content: { destructiveHint: true, idempotentHint: true },
-  update_issue: { destructiveHint: true, idempotentHint: true },
+  // Repeating it with a comment adds the comment again.
+  update_issue: { destructiveHint: true, idempotentHint: false },
   update_issue_comment: { destructiveHint: true, idempotentHint: true },
   update_project: { destructiveHint: true, idempotentHint: true },
   update_pull_request: { destructiveHint: true, idempotentHint: true },
